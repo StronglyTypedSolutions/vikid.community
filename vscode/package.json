@@ -1,0 +1,61 @@
+{
+  "name": "vikid",
+  "displayName": "ViKiD",
+  "description": "Syntax colouring for ViKiD programs as text (.vikid files). ViKiD is a visual, reactive programming language: https://vikid.be",
+  "version": "0.1.0",
+  "publisher": "StronglyTypedSolutions",
+  "license": "CC0-1.0",
+  "homepage": "https://vikid.be",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StronglyTypedSolutions/vikid.community",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/StronglyTypedSolutions/vikid.community/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "vikid",
+    "reactive",
+    "visual programming"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "node test/check.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "vikid",
+        "aliases": [
+          "ViKiD",
+          "vikid"
+        ],
+        "extensions": [
+          ".vikid"
+        ],
+        "firstLine": "^𝕍i𝕂i𝔻",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vikid",
+        "scopeName": "source.vikid",
+        "path": "./syntaxes/vikid.tmLanguage.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.0.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
