@@ -1,8 +1,8 @@
 {
   "name": "vikid",
   "displayName": "ViKiD",
-  "description": "Syntax colouring for ViKiD programs as text (.vikid files). ViKiD is a visual, reactive programming language: https://vikid.be",
-  "version": "0.1.0",
+  "description": "Syntax colouring for ViKiD programs as text: .vikid files, and vikid-script code blocks in Markdown. ViKiD is a visual, reactive programming language: https://vikid.be",
+  "version": "0.2.0",
   "publisher": "StronglyTypedSolutions",
   "license": "CC0-1.0",
   "homepage": "https://vikid.be",
@@ -27,7 +27,7 @@
   ],
   "private": true,
   "scripts": {
-    "test": "node test/check.mjs",
+    "test": "node test/markdown.mjs && node test/check.mjs",
     "package": "vsce package --no-dependencies"
   },
   "contributes": {
@@ -36,7 +36,8 @@
         "id": "vikid",
         "aliases": [
           "ViKiD",
-          "vikid"
+          "vikid",
+          "vikid-script"
         ],
         "extensions": [
           ".vikid"
@@ -50,6 +51,16 @@
         "language": "vikid",
         "scopeName": "source.vikid",
         "path": "./syntaxes/vikid.tmLanguage.json"
+      },
+      {
+        "scopeName": "markdown.vikid.codeblock",
+        "path": "./syntaxes/vikid.markdown.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vikid": "vikid"
+        }
       }
     ]
   },
