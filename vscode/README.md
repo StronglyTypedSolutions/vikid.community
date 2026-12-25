@@ -13,9 +13,11 @@ assistant's answer:
 ```
 ````
 
-It colours binding labels, the marks after them (🔩 ✉ 🏃 👁 🎧 ⌘ 📡 ❄), references and 🐢, method calls (`.name⧇1(`),
-tracks (`↳`), text, numbers, booleans, ⊥ and ∅, colours, vectors, shapes, 🏭, 🛰️ and 🕒. Brackets match, quotes close
-themselves.
+The parts and the colours are those of ViKiD's own text editor: labels of formulas, their marks (🔩 ✉ 🏃 👁 🎧 ⌘ 📡 ❄),
+names, method calls (`.name⧇1(`), operators (`+`, `^`, `or`: the txt format), text, numbers, values (⊥ ☑ π ● 🏭 🕒),
+`#colours` and kinds (∅). A theme with "Dark" in its name gets the editor's colours, one with "Light" the darker ones that
+ViKiD prints with; any other theme uses its own. To choose others, set `editor.tokenColorCustomizations` in your settings.
+Brackets match, quotes close themselves.
 
 The grammar is a TextMate grammar (`syntaxes/vikid.tmLanguage.json`), so other editors and highlighters that read those
 (Shiki, Sublime Text, …) can use it too.
@@ -30,4 +32,6 @@ The grammar is a TextMate grammar (`syntaxes/vikid.tmLanguage.json`), so other e
   rule. For example `npm test -- ../ViKiD/src/WebApp/src` (420 program texts, all matched). It first checks the
   Markdown code blocks (`test/markdown.mjs`, with a stand-in for VS Code's Markdown grammar; give the path of VS Code's
   `markdown.tmLanguage.json` to use the real one).
+- `npm run test:editor -- <ViKiD checkout>` compares the grammar and the colours with ViKiD's text editor
+  (`src/WebApp/src/game/textEditor`), on every line of those program texts: change both together.
 - `npm run package` makes the `.vsix`.

@@ -1,5 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "comment": "The rules of ViKiD's own text editor (textEditor/highlight.ts), in the same order: change both. test/editor.mjs compares them.",
   "name": "ViKiD",
   "scopeName": "source.vikid",
   "fileTypes": [
@@ -10,239 +11,116 @@
       "include": "#header"
     },
     {
-      "include": "#expression"
+      "include": "#string"
+    },
+    {
+      "include": "#kind"
+    },
+    {
+      "include": "#color"
+    },
+    {
+      "include": "#value"
+    },
+    {
+      "include": "#method"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#operator-word"
+    },
+    {
+      "include": "#name"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#mark"
+    },
+    {
+      "include": "#selection"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    },
+    {
+      "include": "#old-operator"
     }
   ],
   "repository": {
     "header": {
-      "comment": "The first line: 𝕍i𝕂i𝔻, the revision and the data version",
-      "match": "^(𝕍i𝕂i𝔻)(.*)$",
-      "captures": {
-        "1": {
-          "name": "keyword.other.header.vikid"
-        },
-        "2": {
-          "name": "comment.line.header.vikid"
-        }
-      }
+      "comment": "The first line (the format, the revision, the data version), and 🌐 nl before the names in a natural language",
+      "match": "```.*|𝕍i𝕂i𝔻.*|🌐\\s*[0-9A-Za-z_-]*",
+      "name": "comment.line.header.vikid"
     },
-    "expression": {
-      "patterns": [
-        {
-          "include": "#binding"
-        },
-        {
-          "include": "#method"
-        },
-        {
-          "include": "#track"
-        },
-        {
-          "include": "#text"
-        },
-        {
-          "include": "#vector"
-        },
-        {
-          "include": "#color"
-        },
-        {
-          "include": "#number"
-        },
-        {
-          "include": "#constant"
-        },
-        {
-          "include": "#reference"
-        },
-        {
-          "include": "#operator"
-        },
-        {
-          "include": "#punctuation"
-        }
-      ]
-    },
-    "binding": {
-      "comment": "A binding: its label, its marks (🔩 parameter, ✉ 🏃 👁 🎧 ⌘ tracks, 📡 broadcast, ❄ frozen), then the colon",
-      "match": "(\"[^\"]*\"|‘[^’]*’|[\\p{L}⌂][\\p{L}\\p{N}_]*)\\s*((?:🔩|✉|🏃|👁|🎧|⌘|📡|❄)*)\\s*(:)",
-      "captures": {
-        "1": {
-          "name": "entity.name.type.binding.vikid",
-          "patterns": [
-            {
-              "include": "#labelId"
-            }
-          ]
-        },
-        "2": {
-          "name": "storage.modifier.mark.vikid"
-        },
-        "3": {
-          "name": "punctuation.separator.key-value.vikid"
-        }
-      }
-    },
-    "labelId": {
-      "comment": "The ﹟ part of a label that keeps two labels apart",
-      "match": "﹟\\d*",
-      "name": "comment.other.label-id.vikid"
-    },
-    "method": {
-      "comment": "A method call: .name, its lifting (⧇1, ⧇-1), then its arguments",
-      "match": "(\\.)(«)?([\\p{L}][\\p{L}\\p{N}_]*)(»)?(⧇-?\\d+)?",
-      "captures": {
-        "1": {
-          "name": "punctuation.accessor.vikid"
-        },
-        "2": {
-          "name": "keyword.operator.selection.vikid"
-        },
-        "3": {
-          "name": "support.function.method.vikid"
-        },
-        "4": {
-          "name": "keyword.operator.selection.vikid"
-        },
-        "5": {
-          "name": "keyword.operator.lift.vikid"
-        }
-      }
-    },
-    "track": {
-      "comment": "A track of a sub-program: T↳name",
-      "match": "(↳)(\"[^\"]*\"|‘[^’]*’|[\\p{L}⌂][\\p{L}\\p{N}_]*)",
-      "captures": {
-        "1": {
-          "name": "keyword.operator.track.vikid"
-        },
-        "2": {
-          "name": "variable.other.member.track.vikid",
-          "patterns": [
-            {
-              "include": "#labelId"
-            }
-          ]
-        }
-      }
-    },
-    "text": {
+    "string": {
       "comment": "Text between single quotes, without escapes",
-      "begin": "'",
-      "end": "'",
+      "match": "'[^']*'?",
       "name": "string.quoted.single.vikid"
     },
-    "vector": {
-      "comment": "A vector or matrix: numbers between ⟨ and ⟩",
-      "begin": "⟨",
-      "end": "⟩",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.vector.begin.vikid"
-        }
-      },
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.vector.end.vikid"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#number"
-        }
-      ]
+    "kind": {
+      "comment": "Never a value, of a kind: ∅nℕ",
+      "match": "∅(?:\"[^\"]*\"?|[A-Za-zℕℤℚℝ\\d]*)(?:♨\\x{FE0F}?)?",
+      "name": "storage.type.kind.vikid"
     },
     "color": {
-      "match": "#\\h{3,8}\\b",
+      "match": "#[0-9A-Fa-f]*",
       "name": "constant.numeric.color.vikid"
     },
+    "value": {
+      "match": "[⊥☑☒π∞■●⬒𝕌Ø🏭🕒]\\x{FE0F}?|🛰\\x{FE0F}?(?:@[⊥0-9A-Za-z_]*)?",
+      "name": "constant.language.value.vikid"
+    },
+    "method": {
+      "comment": "A method call: .name and its lifting (⧇1, ⧇-1); also a selected one, .«name»",
+      "match": "\\.\\s*[A-Za-z][0-9A-Za-z_]*(?:⧇-?\\d*)?|(?<=\\.«)[A-Za-z][0-9A-Za-z_]*|⧇-?\\d*",
+      "name": "support.function.method.vikid"
+    },
+    "definition": {
+      "comment": "The label of a formula, before its marks and the colon",
+      "match": "(?:(?:\"[^\"]*\"|[A-Za-z_⌂α-ω][0-9A-Za-z_⌂α-ω]*)|‘[^’]*’)(?=(?:[🔩🏃✉👁🎧⌘📡❄⚠]\\x{FE0F}?)*\\s*:)",
+      "name": "entity.name.type.binding.vikid"
+    },
+    "operator-word": {
+      "match": "(?:and|or)(?![0-9A-Za-z_⌂α-ω])(?=\\s*[^\\s,)}])",
+      "name": "keyword.operator.word.vikid"
+    },
+    "name": {
+      "comment": "A formula used by its name (also in the older ‘ ’ quotes)",
+      "match": "(?:\"[^\"]*\"|[A-Za-z_⌂α-ω][0-9A-Za-z_⌂α-ω]*)|‘[^’]*’",
+      "name": "variable.other.reference.vikid"
+    },
     "number": {
-      "comment": "A number, its notation tells its set: 3 ℕ, +3 ℤ, 3.0 ℚ, 3e0 ℝ (or a set sign after it)",
-      "match": "[+-]?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[ℕℤℚℝ]?|∞|π",
-      "name": "constant.numeric.vikid"
+      "match": "\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?",
+      "name": "constant.numeric.number.vikid"
     },
-    "constant": {
-      "patterns": [
-        {
-          "match": "☑|☒",
-          "name": "constant.language.boolean.vikid"
-        },
-        {
-          "match": "⊥|∅[\\p{L}]*",
-          "name": "constant.language.null.vikid"
-        },
-        {
-          "match": "■|●|⬒|𝕌|Ø",
-          "name": "constant.language.shape.vikid"
-        },
-        {
-          "match": "🏭|🛰️?",
-          "name": "support.constant.factory.vikid"
-        },
-        {
-          "match": "🕒",
-          "name": "support.constant.sensor.vikid"
-        },
-        {
-          "match": "🐢",
-          "name": "keyword.operator.delay.vikid"
-        },
-        {
-          "match": "«|»",
-          "name": "keyword.operator.selection.vikid"
-        },
-        {
-          "match": "↦",
-          "name": "keyword.operator.maps-to.vikid"
-        },
-        {
-          "match": "(?<=\\{)\\s*\\*",
-          "name": "keyword.operator.selected.vikid"
-        }
-      ]
+    "mark": {
+      "comment": "🔩 parameter, ✉ 🏃 👁 🎧 ⌘ tracks, 📡 broadcast, ❄ frozen, ⚠ check this name; 🐢 a delayed link, ↳ a track of a sub-program",
+      "match": "(?:[🔩🏃✉👁🎧⌘📡❄⚠]\\x{FE0F}?)|🐢|↳",
+      "name": "storage.modifier.mark.vikid"
     },
-    "reference": {
-      "comment": "A reference to a binding, by its label (also in the older ‘ ’ quotes)",
-      "match": "\"[^\"]*\"|‘[^’]*’|[\\p{L}⌂][\\p{L}\\p{N}_]*",
-      "name": "variable.other.reference.vikid",
-      "captures": {
-        "0": {
-          "patterns": [
-            {
-              "include": "#labelId"
-            }
-          ]
-        }
-      }
-    },
-    "punctuation": {
-      "patterns": [
-        {
-          "match": "[{}]",
-          "name": "punctuation.section.braces.vikid"
-        },
-        {
-          "match": "[\\[\\]]",
-          "name": "punctuation.section.brackets.vikid"
-        },
-        {
-          "match": "[()]",
-          "name": "punctuation.section.parens.vikid"
-        },
-        {
-          "match": "[❪❫⧼⧽]",
-          "name": "punctuation.section.tuple.vikid"
-        },
-        {
-          "match": ",",
-          "name": "punctuation.separator.comma.vikid"
-        }
-      ]
+    "selection": {
+      "match": "[«»]",
+      "name": "punctuation.definition.selection.vikid"
     },
     "operator": {
-      "comment": "A method written as a symbol, e.g. ⊕, ◩, + (the older notation)",
-      "match": "[^\\s\\p{L}\\p{N}\"'‘’(){}\\[\\],:.]",
-      "name": "keyword.operator.method.vikid"
+      "match": "[-+*/%^=<>!?∪∩△↦\\\\|]+",
+      "name": "keyword.operator.symbol.vikid"
+    },
+    "punctuation": {
+      "match": "[{}()\\[\\]⟨⟩❪❫⧼⧽,:.]",
+      "name": "punctuation.separator.vikid"
+    },
+    "old-operator": {
+      "comment": "A method written as a symbol, e.g. ⊕ or ◩ (the older notation), which the editor doesn't write",
+      "match": "[^\\s]",
+      "name": "keyword.operator.old.vikid"
     }
   }
 }
