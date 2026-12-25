@@ -2,7 +2,7 @@
   "name": "vikid",
   "displayName": "ViKiD",
   "description": "Syntax colouring for ViKiD programs as text: .vikid files, and vikid-script code blocks in Markdown. ViKiD is a visual, reactive programming language: https://vikid.be",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "StronglyTypedSolutions",
   "license": "CC0-1.0",
   "homepage": "https://vikid.be",
@@ -28,7 +28,8 @@
   "private": true,
   "scripts": {
     "test": "node test/markdown.mjs && node test/check.mjs",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies",
+    "test:editor": "node test/editor.mjs"
   },
   "contributes": {
     "languages": [
@@ -62,7 +63,283 @@
           "meta.embedded.block.vikid": "vikid"
         }
       }
-    ]
+    ],
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "[*Dark*]": {
+          "textMateRules": [
+            {
+              "name": "ViKiD string",
+              "scope": [
+                "string.quoted.single.vikid"
+              ],
+              "settings": {
+                "foreground": "#e6a67c",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD number",
+              "scope": [
+                "constant.numeric.number.vikid"
+              ],
+              "settings": {
+                "foreground": "#7fdb8f",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD value",
+              "scope": [
+                "constant.language.value.vikid"
+              ],
+              "settings": {
+                "foreground": "#7fdb8f",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD color",
+              "scope": [
+                "constant.numeric.color.vikid"
+              ],
+              "settings": {
+                "foreground": "#f2a0c0",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD method",
+              "scope": [
+                "support.function.method.vikid"
+              ],
+              "settings": {
+                "foreground": "#e8d97a",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD definition",
+              "scope": [
+                "entity.name.type.binding.vikid"
+              ],
+              "settings": {
+                "foreground": "#57efff",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD name",
+              "scope": [
+                "variable.other.reference.vikid"
+              ],
+              "settings": {
+                "foreground": "#c8e6ff",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD operator",
+              "scope": [
+                "keyword.operator.word.vikid",
+                "keyword.operator.symbol.vikid",
+                "keyword.operator.old.vikid"
+              ],
+              "settings": {
+                "foreground": "#ffffff",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD mark",
+              "scope": [
+                "storage.modifier.mark.vikid"
+              ],
+              "settings": {
+                "foreground": "#ffb05c",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD kind",
+              "scope": [
+                "storage.type.kind.vikid"
+              ],
+              "settings": {
+                "foreground": "#c9a0ff",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD selection",
+              "scope": [
+                "punctuation.definition.selection.vikid"
+              ],
+              "settings": {
+                "foreground": "#777777",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD header",
+              "scope": [
+                "comment.line.header.vikid"
+              ],
+              "settings": {
+                "foreground": "#777777",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD plain",
+              "scope": [
+                "punctuation.separator.vikid"
+              ],
+              "settings": {
+                "foreground": "#aaaaaa",
+                "fontStyle": ""
+              }
+            }
+          ]
+        },
+        "[*Light*]": {
+          "textMateRules": [
+            {
+              "name": "ViKiD string",
+              "scope": [
+                "string.quoted.single.vikid"
+              ],
+              "settings": {
+                "foreground": "#a3470b",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD number",
+              "scope": [
+                "constant.numeric.number.vikid"
+              ],
+              "settings": {
+                "foreground": "#1b7a2f",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD value",
+              "scope": [
+                "constant.language.value.vikid"
+              ],
+              "settings": {
+                "foreground": "#1b7a2f",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD color",
+              "scope": [
+                "constant.numeric.color.vikid"
+              ],
+              "settings": {
+                "foreground": "#b0246a",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD method",
+              "scope": [
+                "support.function.method.vikid"
+              ],
+              "settings": {
+                "foreground": "#7a5c00",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD definition",
+              "scope": [
+                "entity.name.type.binding.vikid"
+              ],
+              "settings": {
+                "foreground": "#00629b",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD name",
+              "scope": [
+                "variable.other.reference.vikid"
+              ],
+              "settings": {
+                "foreground": "#1f3a5f",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD operator",
+              "scope": [
+                "keyword.operator.word.vikid",
+                "keyword.operator.symbol.vikid",
+                "keyword.operator.old.vikid"
+              ],
+              "settings": {
+                "foreground": "#000000",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD mark",
+              "scope": [
+                "storage.modifier.mark.vikid"
+              ],
+              "settings": {
+                "foreground": "#b85c00",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD kind",
+              "scope": [
+                "storage.type.kind.vikid"
+              ],
+              "settings": {
+                "foreground": "#6a35b0",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD selection",
+              "scope": [
+                "punctuation.definition.selection.vikid"
+              ],
+              "settings": {
+                "foreground": "#777777",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD header",
+              "scope": [
+                "comment.line.header.vikid"
+              ],
+              "settings": {
+                "foreground": "#777777",
+                "fontStyle": ""
+              }
+            },
+            {
+              "name": "ViKiD plain",
+              "scope": [
+                "punctuation.separator.vikid"
+              ],
+              "settings": {
+                "foreground": "#444444",
+                "fontStyle": ""
+              }
+            }
+          ]
+        }
+      }
+    }
   },
   "devDependencies": {
     "vscode-oniguruma": "^2.0.1",
